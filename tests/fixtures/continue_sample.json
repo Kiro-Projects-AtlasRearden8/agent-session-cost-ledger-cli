@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-01-15T10:00:00",
+    "sessionId": "sess_001",
+    "model": "claude-3-5-sonnet",
+    "messages": [
+      {"role": "user", "content": "Write a Python function to calculate Fibonacci numbers"},
+      {"role": "assistant", "content": "Here is a simple implementation:"}
+    ],
+    "request": {
+      "type": "chat",
+      "model": "claude-3-5-sonnet"
+    },
+    "response": {
+      "tokens": 280
+    }
+  },
+  {
+    "timestamp": "2026-01-15T11:30:00",
+    "sessionId": "sess_002",
+    "model": "claude-3-5-sonnet",
+    "messages": [
+      {"role": "user", "content": "Optimize this code for performance"},
+      {"role": "assistant", "content": "Here are some optimizations:"}
+    ],
+    "request": {
+      "type": "chat",
+      "model": "claude-3-5-sonnet"
+    },
+    "response": {
+      "tokens": 340
+    }
+  },
+  {
+    "timestamp": "2026-01-15T15:00:00",
+    "sessionId": "sess_003",
+    "model": "claude-3-5-sonnet",
+    "messages": [
+      {"role": "user", "content": "Explain how to use decorators in Python"},
+      {"role": "assistant", "content": "Decorators are a way to modify function behavior:"}
+    ],
+    "request": {
+      "type": "chat",
+      "model": "claude-3-5-sonnet"
+    },
+    "response": {
+      "tokens": 410
+    }
+  }
+]

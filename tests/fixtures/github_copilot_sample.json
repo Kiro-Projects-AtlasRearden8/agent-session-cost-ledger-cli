@@ -1,0 +1,153 @@
+{
+  "version": "1.0",
+  "tool": "github_copilot_free",
+  "entries": [
+    {
+      "timestamp": "2026-01-15T09:23:45",
+      "request": {
+        "timestamp": "2026-01-15T09:23:45",
+        "prompt_tokens": 1250,
+        "metadata": {
+          "prompt_tokens": 1250,
+          "completion_tokens": 320,
+          "total_tokens": 1570
+        }
+      },
+      "response": {
+        "completion_tokens": 320,
+        "metadata": {
+          "completion_tokens": 320,
+          "total_tokens": 1570
+        }
+      },
+      "requestId": "req_abc123",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "timestamp": "2026-01-15T10:45:12",
+      "request": {
+        "timestamp": "2026-01-15T10:45:12",
+        "prompt_tokens": 890,
+        "metadata": {
+          "prompt_tokens": 890,
+          "completion_tokens": 450,
+          "total_tokens": 1340
+        }
+      },
+      "response": {
+        "completion_tokens": 450,
+        "metadata": {
+          "completion_tokens": 450,
+          "total_tokens": 1340
+        }
+      },
+      "requestId": "req_def456",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "timestamp": "2026-01-15T14:30:00",
+      "request": {
+        "timestamp": "2026-01-15T14:30:00",
+        "prompt_tokens": 2100,
+        "metadata": {
+          "prompt_tokens": 2100,
+          "completion_tokens": 890,
+          "total_tokens": 2990
+        }
+      },
+      "response": {
+        "completion_tokens": 890,
+        "metadata": {
+          "completion_tokens": 890,
+          "total_tokens": 2990
+        }
+      },
+      "requestId": "req_ghi789",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "timestamp": "2026-01-15T16:22:33",
+      "request": {
+        "timestamp": "2026-01-15T16:22:33",
+        "prompt_tokens": 680,
+        "metadata": {
+          "prompt_tokens": 680,
+          "completion_tokens": 210,
+          "total_tokens": 890
+        }
+      },
+      "response": {
+        "completion_tokens": 210,
+        "metadata": {
+          "completion_tokens": 210,
+          "total_tokens": 890
+        }
+      },
+      "requestId": "req_jkl012",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "timestamp": "2026-01-16T08:15:00",
+      "request": {
+        "timestamp": "2026-01-16T08:15:00",
+        "prompt_tokens": 1450,
+        "metadata": {
+          "prompt_tokens": 1450,
+          "completion_tokens": 520,
+          "total_tokens": 1970
+        }
+      },
+      "response": {
+        "completion_tokens": 520,
+        "metadata": {
+          "completion_tokens": 520,
+          "total_tokens": 1970
+        }
+      },
+      "requestId": "req_mno345",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "timestamp": "2026-01-16T09:45:22",
+      "request": {
+        "timestamp": "2026-01-16T09:45:22",
+        "prompt_tokens": 1800,
+        "metadata": {
+          "prompt_tokens": 1800,
+          "completion_tokens": 780,
+          "total_tokens": 2580
+        }
+      },
+      "response": {
+        "completion_tokens": 780,
+        "metadata": {
+          "completion_tokens": 780,
+          "total_tokens": 2580
+        }
+      },
+      "requestId": "req_pqr678",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "timestamp": "2026-01-16T11:30:45",
+      "request": {
+        "timestamp": "2026-01-16T11:30:45",
+        "prompt_tokens": 950,
+        "metadata": {
+          "prompt_tokens": 950,
+          "completion_tokens": 340,
+          "total_tokens": 1290
+        }
+      },
+      "response": {
+        "completion_tokens": 340,
+        "metadata": {
+          "completion_tokens": 340,
+          "total_tokens": 1290
+        }
+      },
+      "requestId": "req_stu901",
+      "model": "gpt-4o-mini"
+    }
+  ]
+}
