@@ -23,18 +23,30 @@ def parse_timestamp(ts_str: str) -> datetime:
     raise ValueError(f"Cannot parse timestamp: {ts_str}")
 
 
-def detect_tool_type(data: dict) -> str:
+def detect_tool_type(data: dict | list) -> str:
     """Detect the AI coding tool from log structure."""
+    # If it's a list, check the first item
+    if isinstance(data, list):
+        if len(data) == 0:
+            return "unknown"
+        data = data[0]
+    
+    # Check for entries dict wrapper (GitHub Copilot style)
+    if isinstance(data, dict) and "entries" in data:
+        entries = data["entries"]
+        if isinstance(entries, list) and len(entries) > 0:
+            data = entries[0]
+    
+    # Sourcegraph Cody Free (check first - more specific condition)
+    if "requestId" in data and "metadata" in data and "source" in data.get("metadata", {}):
+        if data["metadata"]["source"] == "cody-chat":
+            return "sourcegraph_cody_free"
     # GitHub Copilot Free
     if "requestId" in data and "request" in data:
         return "github_copilot_free"
     # Continue (free tier)
     if "sessionId" in data and "model" in data:
         return "continue_free"
-    # Sourcegraph Cody Free
-    if "requestId" in data and "metadata" in data and "source" in data.get("metadata", {}):
-        if data["metadata"]["source"] == "cody-chat":
-            return "sourcegraph_cody_free"
     return "unknown"
 
 
@@ -170,6 +182,11 @@ def parse_log_file(file_path: Path) -> tuple[list[dict], str | None]:
     elif tool == "sourcegraph_cody_free":
         if isinstance(data, list):
             for entry in data:
+                parsed = parse_sourcegraph_cody_entry(entry)
+                if parsed:
+                    entries.append(parsed)
+        elif isinstance(data, dict) and "entries" in data:
+            for entry in data["entries"]:
                 parsed = parse_sourcegraph_cody_entry(entry)
                 if parsed:
                     entries.append(parsed)
