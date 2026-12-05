@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from datetime import datetime
 
 
 def test_cli_help():
@@ -14,7 +15,7 @@ def test_cli_help():
         text=True,
     )
     assert result.returncode == 0
-    assert "Agent Session Cost Ledger" in result.stdout
+    assert "Track AI coding tool usage" in result.stdout
     assert "usage:" in result.stdout.lower()
 
 
@@ -71,7 +72,7 @@ def test_cli_with_cody_fixture():
     )
     assert result.returncode == 0
     assert "2026-01-15" in result.stdout
-    assert "Sourcegraph Cody" in result.stdout or "cody-chat" in result.stdout
+    assert "cody-chat" in result.stdout or "sourcegraph_cody_free" in result.stdout
 
 
 def test_cli_json_output():

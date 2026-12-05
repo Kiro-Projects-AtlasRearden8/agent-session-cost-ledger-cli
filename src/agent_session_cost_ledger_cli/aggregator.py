@@ -6,12 +6,20 @@ from typing import Any
 from .parser import parse_timestamp
 
 
+def normalize_timestamp(ts) -> datetime:
+    """Normalize timestamp to datetime object."""
+    if isinstance(ts, datetime):
+        return ts
+    return parse_timestamp(ts)
+
+
 def aggregate_by_day(entries: list[dict]) -> dict[str, dict]:
     """Aggregate entries by day."""
     daily_data: dict[str, dict] = {}
     
     for entry in entries:
-        date_str = entry["timestamp"].strftime("%Y-%m-%d")
+        ts = normalize_timestamp(entry["timestamp"])
+        date_str = ts.strftime("%Y-%m-%d")
         if date_str not in daily_data:
             daily_data[date_str] = {
                 "requests": 0,
@@ -44,9 +52,14 @@ def calculate_remaining(daily: dict, tool: str, quota_config: dict) -> dict:
         result["requests_remaining"] = None
         result["requests_pct"] = None
     
-    if tokens_limit is not None and result.get("tokens") is not None:
-        result["tokens_remaining"] = tokens_limit - result["tokens"]
-        result["tokens_pct"] = (result["tokens"] / tokens_limit * 100) if tokens_limit > 0 else 100
+    if tokens_limit is not None:
+        tokens = result.get("tokens")
+        if tokens is not None:
+            result["tokens_remaining"] = tokens_limit - tokens
+            result["tokens_pct"] = (tokens / tokens_limit * 100) if tokens_limit > 0 else 100
+        else:
+            result["tokens_remaining"] = None
+            result["tokens_pct"] = None
     else:
         result["tokens_remaining"] = None
         result["tokens_pct"] = None
@@ -108,13 +121,17 @@ def format_daily_report(daily_data: dict, tool: str, quota_config: dict) -> dict
         status = f"Req:{req_pct}{req_word} Tok:{tok_pct}{tok_word}"
         
         # Track worst status
-        if data.get("requests_pct", 0) >= 90 or data.get("tokens_pct", 0) >= 90:
+        requests_pct = data.get("requests_pct")
+        tokens_pct = data.get("tokens_pct")
+        if (requests_pct is not None and requests_pct >= 90) or (tokens_pct is not None and tokens_pct >= 90):
             global_status = "critical"
-        elif data.get("requests_pct", 0) >= 70 or data.get("tokens_pct", 0) >= 70:
+        elif (requests_pct is not None and requests_pct >= 70) or (tokens_pct is not None and tokens_pct >= 70):
             if global_status != "critical":
                 global_status = "warning"
         
-        rows.append([date_str, req_str, tok_str, f"{data.get('requests_pct', 'N/A'):.1f}%", f"{data.get('tokens_pct', 'N/A'):.1f}%", status])
+        req_pct_str = f"{data.get('requests_pct', 'N/A'):.1f}%" if data.get('requests_pct') is not None else "N/A"
+        tok_pct_str = f"{data.get('tokens_pct', 'N/A'):.1f}%" if data.get('tokens_pct') is not None else "N/A"
+        rows.append([date_str, req_str, tok_str, req_pct_str, tok_pct_str, status])
     
     # Calculate totals
     total_requests = sum(d["requests"] for d in daily_data.values())

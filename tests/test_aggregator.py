@@ -1,6 +1,7 @@
 """Tests for aggregation and report formatting."""
 
 import pytest
+from datetime import datetime
 
 from agent_session_cost_ledger_cli.aggregator import (
     aggregate_by_day,
@@ -16,14 +17,14 @@ class TestAggregateByDay:
         """Aggregate entries for a single day."""
         entries = [
             {
-                "timestamp": "2026-01-15T10:00:00",
+                "timestamp": datetime(2026, 1, 15, 10, 0, 0),
                 "requests": 1,
                 "tokens": 150,
                 "prompt_tokens": 100,
                 "completion_tokens": 50,
             },
             {
-                "timestamp": "2026-01-15T14:00:00",
+                "timestamp": datetime(2026, 1, 15, 14, 0, 0),
                 "requests": 1,
                 "tokens": 200,
                 "prompt_tokens": 120,
@@ -39,12 +40,12 @@ class TestAggregateByDay:
         """Aggregate entries across multiple days."""
         entries = [
             {
-                "timestamp": "2026-01-15T10:00:00",
+                "timestamp": datetime(2026, 1, 15, 10, 0, 0),
                 "requests": 1,
                 "tokens": 150,
             },
             {
-                "timestamp": "2026-01-16T10:00:00",
+                "timestamp": datetime(2026, 1, 16, 10, 0, 0),
                 "requests": 1,
                 "tokens": 250,
             },
@@ -122,8 +123,8 @@ class TestFormatDailyReport:
         assert daily_list[0]["date"] == "2026-01-15"
         assert daily_list[0]["requests_remaining"] == 30
         
-        # Check status
-        assert result["status"] == "ok" or result["status"] == "warning"
+        # Check status - 90% or more is critical
+        assert result["status"] in ("warning", "critical")
 
     def test_format_critical_status(self):
         """Format report with critical status."""

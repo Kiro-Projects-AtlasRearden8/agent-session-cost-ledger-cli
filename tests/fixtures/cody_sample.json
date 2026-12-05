@@ -1,62 +1,66 @@
-[
-  {
-    "timestamp": "2026-01-15T09:00:00",
-    "requestId": "cody_req_001",
-    "metadata": {
-      "source": "cody-chat",
-      "model": "claude-3-5-sonnet"
+{
+  "version": "1.0",
+  "tool": "sourcegraph_cody_free",
+  "entries": [
+    {
+      "timestamp": "2026-01-15T09:00:00",
+      "requestId": "cody_req_001",
+      "metadata": {
+        "source": "cody-chat",
+        "model": "claude-3-5-sonnet"
+      },
+      "request": {
+        "prompt": "What is the difference between list and tuple in Python?"
+      },
+      "response": {
+        "tokens": 250,
+        "content": "In Python, lists and tuples are both sequence types..."
+      }
     },
-    "request": {
-      "prompt": "What is the difference between list and tuple in Python?"
+    {
+      "timestamp": "2026-01-15T10:30:00",
+      "requestId": "cody_req_002",
+      "metadata": {
+        "source": "cody-chat",
+        "model": "claude-3-5-sonnet"
+      },
+      "request": {
+        "prompt": "How do I handle exceptions in Python?"
+      },
+      "response": {
+        "tokens": 380,
+        "content": "Python uses try-except blocks for exception handling..."
+      }
     },
-    "response": {
-      "tokens": 250,
-      "content": "In Python, lists and tuples are both sequence types..."
+    {
+      "timestamp": "2026-01-15T13:00:00",
+      "requestId": "cody_req_003",
+      "metadata": {
+        "source": "cody-chat",
+        "model": "claude-3-5-sonnet"
+      },
+      "request": {
+        "prompt": "Explain the GIL in Python"
+      },
+      "response": {
+        "tokens": 520,
+        "content": "The Global Interpreter Lock (GIL) is a mutex..."
+      }
+    },
+    {
+      "timestamp": "2026-01-15T17:15:00",
+      "requestId": "cody_req_004",
+      "metadata": {
+        "source": "cody-chat",
+        "model": "claude-3-5-sonnet"
+      },
+      "request": {
+        "prompt": "Show me how to use asyncio"
+      },
+      "response": {
+        "tokens": 460,
+        "content": "asyncio is Python's async I/O framework..."
+      }
     }
-  },
-  {
-    "timestamp": "2026-01-15T10:30:00",
-    "requestId": "cody_req_002",
-    "metadata": {
-      "source": "cody-chat",
-      "model": "claude-3-5-sonnet"
-    },
-    "request": {
-      "prompt": "How do I handle exceptions in Python?"
-    },
-    "response": {
-      "tokens": 380,
-      "content": "Python uses try-except blocks for exception handling..."
-    }
-  },
-  {
-    "timestamp": "2026-01-15T13:00:00",
-    "requestId": "cody_req_003",
-    "metadata": {
-      "source": "cody-chat",
-      "model": "claude-3-5-sonnet"
-    },
-    "request": {
-      "prompt": "Explain the GIL in Python"
-    },
-    "response": {
-      "tokens": 520,
-      "content": "The Global Interpreter Lock (GIL) is a mutex..."
-    }
-  },
-  {
-    "timestamp": "2026-01-15T17:15:00",
-    "requestId": "cody_req_004",
-    "metadata": {
-      "source": "cody-chat",
-      "model": "claude-3-5-sonnet"
-    },
-    "request": {
-      "prompt": "Show me how to use asyncio"
-    },
-    "response": {
-      "tokens": 460,
-      "content": "asyncio is Python's async I/O framework..."
-    }
-  }
-]
+  ]
+}
